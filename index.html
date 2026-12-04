@@ -394,6 +394,68 @@ body[data-board-theme="forest"] .game-shell .board{background:#86bb8c}body[data-
 @media(max-height:740px){.game-controls{gap:7px}.direction-pad{max-width:120px}.game-action-stack .compact-control{min-height:48px}.v9-items .v9-item{min-height:53px;height:53px}.v9-items{margin-top:7px}}
 @media(prefers-reduced-motion:reduce){.player.flip-motion .mascot-art,.player.flip-motion:before,.player.flip-motion .pole-letter,.player .pole-spark,.player .pole-wave,.dpad-center.flip-anim .flip-current{animation:none!important}}
 
+
+
+/* V12 — celebratory stage-clear experience */
+.modal-back.v12-back{z-index:60;padding:14px 12px calc(14px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 12%,rgba(165,117,255,.35),transparent 42%),rgba(35,20,78,.72);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.modal.v12-clear{position:relative;isolation:isolate;box-sizing:border-box;width:min(100%,398px);max-height:min(94dvh,820px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:17px 18px 15px;border:3px solid #fff;border-radius:31px;text-align:center;color:#55388e;background:linear-gradient(155deg,#fffaff 0%,#f7f0ff 43%,#fff9eb 100%);box-shadow:0 8px 0 #bca2e9,0 26px 70px #180b3e70;animation:v12-card-in .38s cubic-bezier(.18,1.2,.28,1) both}
+.v12-clear::-webkit-scrollbar{display:none}
+.v12-clear:before{content:'';position:absolute;z-index:-1;left:-25%;right:-25%;top:-24%;height:290px;background:radial-gradient(ellipse,rgba(255,222,122,.32),rgba(198,163,255,.16) 45%,transparent 72%);pointer-events:none}
+@keyframes v12-card-in{from{opacity:0;transform:translateY(25px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+.v12-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 1px 5px}
+.v12-world{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:99px;background:#eee5ff;color:#8060b9;font-size:10px;font-weight:1000;letter-spacing:.65px;white-space:nowrap}
+.v12-complete{padding:6px 9px;border-radius:99px;background:#fff2c7;color:#b17a19;font-size:9px;font-weight:1000;letter-spacing:.8px;white-space:nowrap}
+.v12-title{margin:5px 0 0;font-size:clamp(25px,7vw,31px);line-height:1.18;letter-spacing:-1.2px;font-weight:1000;color:#56328f;text-shadow:0 2px 0 #fff}
+.v12-subtitle{margin:5px 0 1px;color:#9779bd;font-size:12px;font-weight:900;letter-spacing:-.2px}
+.v12-star-area{margin:8px auto 0;padding:7px 14px 4px;width:max-content;max-width:100%;border-radius:18px;background:#ffffffb8;border:1px solid #eee3ff;box-shadow:inset 0 1px 0 #fff}
+.v12-star-label{font-size:10px;color:#a28ac2;font-weight:900;letter-spacing:1px;margin-bottom:2px}
+.v12-stars{display:flex;align-items:center;justify-content:center;gap:9px;min-height:49px}
+.v12-star{display:inline-block;font-size:43px;line-height:1;color:#d9d1e5;filter:drop-shadow(0 2px 0 #bdb1cf);opacity:.72;transform:scale(.85)}
+.v12-star.earned{color:#ffca38;filter:drop-shadow(0 3px 0 #d28b16) drop-shadow(0 0 10px #ffe48a);opacity:0;animation:v12-star-pop .42s cubic-bezier(.16,1.65,.3,1) both;animation-delay:calc(.32s + var(--n)*.19s)}
+@keyframes v12-star-pop{0%{opacity:0;transform:translateY(14px) scale(.15) rotate(-25deg)}68%{opacity:1;transform:translateY(-5px) scale(1.22) rotate(7deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+.v12-hero{height:126px;position:relative;display:grid;place-items:center;margin:0 auto 2px;isolation:isolate}
+.v12-hero:before{content:'';position:absolute;z-index:-1;width:194px;height:108px;left:50%;top:9px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,#ffe9a8 0%,#f1dcff 48%,rgba(255,255,255,0) 74%);filter:blur(2px)}
+.v12-hero:after{content:'';position:absolute;z-index:-1;width:150px;height:24px;left:50%;bottom:5px;transform:translateX(-50%);border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 5px #b99af455,0 0 18px #a68bff77}
+.v12-hero img{width:130px;height:126px;object-fit:contain;position:relative;filter:drop-shadow(0 7px 5px #654b9b35);animation:v12-mascot-hop .72s .13s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes v12-mascot-hop{0%{opacity:0;transform:translateY(28px) scale(.65) rotate(-12deg)}55%{opacity:1;transform:translateY(-10px) scale(1.12) rotate(6deg)}78%{transform:translateY(3px) scale(.97) rotate(-2deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+.v12-spark{position:absolute;color:#ffc943;font-size:22px;line-height:1;text-shadow:0 2px 0 #fff;animation:v12-sparkle .9s ease-in-out infinite alternate}
+.v12-spark.a{left:17%;top:23px}.v12-spark.b{right:17%;top:14px;animation-delay:.25s}.v12-spark.c{left:26%;bottom:16px;font-size:15px;animation-delay:.48s}.v12-spark.d{right:25%;bottom:18px;font-size:16px;animation-delay:.14s}
+@keyframes v12-sparkle{to{opacity:.35;transform:scale(.62) rotate(24deg)}}
+.v12-rewards{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:1px 0 10px}
+.v12-reward-card{min-width:0;display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:7px;text-align:left;padding:9px 10px;border-radius:17px;border:1.5px solid #e7dcfa;background:linear-gradient(145deg,#fff 0%,#f7f0ff 100%);box-shadow:0 3px 0 #e4d8f6}
+.v12-reward-card.coin{background:linear-gradient(145deg,#fffdf2,#fff0c2);border-color:#f7dfa0;box-shadow:0 3px 0 #efd48a;animation:v12-reward-in .38s .58s both}.v12-reward-card.score{animation:v12-reward-in .38s .48s both}@keyframes v12-reward-in{from{opacity:0;transform:translateY(9px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.v12-reward-icon{grid-row:1 / span 2;width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:#eee5ff;font-size:21px}
+.v12-reward-card.coin .v12-reward-icon{background:#ffe6a0}
+.v12-reward-label{font-size:10px;font-weight:900;color:#9a85ba;white-space:nowrap}
+.v12-reward-card strong{font-size:21px;line-height:1.05;font-weight:1000;color:#6540a1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v12-reward-card.coin strong{color:#b77b12}
+.v12-record{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:9px 8px;border-radius:17px;background:#fff;border:1px solid #e9def8;box-shadow:inset 0 1px 0 #fff}
+.v12-record-item{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.v12-record-item+.v12-record-item{border-left:1px solid #eee5f7}
+.v12-record-item small{font-size:10px;color:#a18abf;font-weight:900}
+.v12-record-item strong{font-size:18px;color:#5a3c91;font-weight:1000;line-height:1.15;font-variant-numeric:tabular-nums}
+.v12-record-item em{font-size:9px;color:#b0a2c2;font-style:normal;font-weight:800}
+.v12-record-badge{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin:8px auto 0;padding:5px 11px;border-radius:99px;background:#ff6a9a;color:#fff;font-size:10px;font-weight:1000;box-shadow:0 2px 0 #d7477a}
+.v12-note{margin:8px 0 0!important;color:#9988b0!important;font-size:10px!important;line-height:1.45!important;font-weight:700}
+.v12-wallet{display:inline-flex;align-items:center;justify-content:center;gap:5px;margin:7px auto 0;padding:5px 10px;border-radius:99px;background:#f2eaff;color:#8066ac;font-size:10px;font-weight:900}
+.v12-actions{display:grid;grid-template-columns:minmax(105px,.82fr) minmax(0,1.35fr);gap:9px;margin-top:12px}
+.v12-actions button{min-height:52px;border-radius:16px;font-size:13px;font-weight:1000;touch-action:manipulation;transition:transform .12s,filter .12s}
+.v12-retry{color:#704eaa!important;background:linear-gradient(180deg,#fff,#eee4ff)!important;border:2px solid #dfcffb!important;box-shadow:0 4px 0 #c9b5eb!important}
+.v12-next{color:#704014!important;background:linear-gradient(180deg,#fff28c,#ffc52d)!important;border:2px solid #fff4b9!important;box-shadow:0 5px 0 #d78b18!important;font-size:14px!important}
+.v12-actions button:active{transform:translateY(3px);filter:brightness(.97);box-shadow:0 1px 0 #bca6df!important}
+.v12-levels{display:block;margin:8px auto 0;padding:5px 12px;background:transparent;color:#9a80bc;font-size:11px;font-weight:900;text-decoration:underline;text-underline-offset:3px}
+.v12-clear .confetti{z-index:0}.v12-clear>:not(.confetti){position:relative;z-index:1}
+.v12-assist{display:inline-flex;margin:5px auto 0;padding:5px 9px;border-radius:99px;background:#e9f4ff;color:#4b80b8;font-size:10px;font-weight:900}
+.game-shell.stage-clear-shell{animation:v12-shell-glow .68s ease-out both}
+@keyframes v12-shell-glow{0%{filter:brightness(1);box-shadow:0 7px 0 #cfc4a5,0 13px 25px #8b7c5b20}32%{filter:brightness(1.14);box-shadow:0 0 0 5px #ffe28c,0 0 34px 12px #ffc947aa,0 7px 0 #cfc4a5}100%{filter:brightness(1);box-shadow:0 7px 0 #cfc4a5,0 13px 25px #8b7c5b20}}
+.board.stage-clear-burst:before{content:'';position:absolute;z-index:6;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(255,244,181,.85),rgba(255,213,112,.22) 42%,transparent 72%);animation:v12-board-flash .65s ease-out both}
+@keyframes v12-board-flash{0%{opacity:0;transform:scale(.55)}28%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(1.3)}}
+.board.stage-clear-burst .cell.goal.filled:before{animation:v12-goal-glint .62s ease-out both}
+@keyframes v12-goal-glint{0%,100%{filter:none}35%{filter:brightness(1.55);box-shadow:0 0 0 5px #ffe79a,0 0 19px #ffd86b}}
+@media(max-height:740px){.modal.v12-clear{padding:12px 15px 11px}.v12-title{font-size:25px}.v12-star-area{margin-top:5px;padding:5px 12px 2px}.v12-stars{min-height:42px}.v12-star{font-size:37px}.v12-hero{height:105px}.v12-hero img{height:105px;width:112px}.v12-hero:before{height:88px}.v12-reward-card{padding:7px 8px}.v12-reward-card strong{font-size:19px}.v12-actions{margin-top:9px}.v12-actions button{min-height:47px}}
+@media(max-width:360px){.modal.v12-clear{padding-left:12px;padding-right:12px}.v12-rewards{gap:6px}.v12-reward-card{grid-template-columns:29px minmax(0,1fr);column-gap:5px;padding:7px 6px}.v12-reward-icon{width:29px;height:29px;font-size:18px}.v12-reward-card strong{font-size:18px}.v12-world{font-size:9px;padding:5px 8px}.v12-complete{font-size:8px;padding:5px 7px}}
+@media(prefers-reduced-motion:reduce){.v12-clear,.v12-star.earned,.v12-hero img,.v12-spark,.game-shell.stage-clear-shell,.board.stage-clear-burst:before,.board.stage-clear-burst .cell.goal.filled:before{animation:none!important}.v12-star.earned{opacity:1}}
+
 </style>
 </head>
 <body>
@@ -553,7 +615,7 @@ function copy(s){return {player:s.player,mag:s.mag,balls:s.balls.slice(),pols:s.
 function position(element,pos){element.style.setProperty('--row',Math.floor(pos/6));element.style.setProperty('--col',pos%6)}
 let pieces=[];
 function createPiece(kind,index,pol){let el=document.createElement('div');el.className='piece '+(kind==='player'?'player':'ball');if(kind==='player')el.innerHTML=MASCOT_SVG+'<span class="pole-letter pole-left" aria-hidden="true">S</span><span class="pole-letter pole-right" aria-hidden="true">N</span>';else el.innerHTML=`<div class="orb ${pol?'s':'n'}">${pol?'S':'N'}</div>`;el.dataset.index=index;if(kind==='player')el.setAttribute('aria-label','자석이 캐릭터 · 현재 N극');document.getElementById('pieces').append(el);pieces.push(el);return el}
-function loadLevel(idx){if(idx<0||idx>=LEVELS.length||idx>=saved.unlocked)return;levelIndex=idx;updateHud();state=initial(LEVELS[idx]);history=[];busy=false;lock=false;assistedRun=false;hintUsedRun=false;itemMode=null;itemSelection=null;renderItemMode();overlay.replaceChildren();document.getElementById('world').textContent='WORLD 01 · 자력 실험실';document.getElementById('stageNum').textContent=idx+1;document.getElementById('turnTarget').textContent=' / '+LEVELS[idx].optimal;document.getElementById('levelTitle').textContent=TITLES[idx];document.getElementById('description').textContent=DESCRIPTIONS[idx];board.replaceChildren();for(let i=0;i<36;i++){let el=document.createElement('div');el.className='cell';if(LEVELS[idx].walls.includes(i))el.classList.add('wall');if(LEVELS[idx].goals.includes(i))el.classList.add('goal');el.dataset.pos=i;board.append(el)}let layer=document.createElement('div');layer.className='pieces';layer.id='pieces';board.append(layer);pieces=[];createPiece('player',-1);LEVELS[idx].balls.forEach((_,i)=>createPiece('ball',i,state.pols[i]));render(false)}
+function loadLevel(idx){if(idx<0||idx>=LEVELS.length||idx>=saved.unlocked)return;board.classList.remove('stage-clear-burst');document.querySelector('.game-shell')?.classList.remove('stage-clear-shell');levelIndex=idx;updateHud();state=initial(LEVELS[idx]);history=[];busy=false;lock=false;assistedRun=false;hintUsedRun=false;itemMode=null;itemSelection=null;renderItemMode();overlay.replaceChildren();document.getElementById('world').textContent='WORLD 01 · 자력 실험실';document.getElementById('stageNum').textContent=idx+1;document.getElementById('turnTarget').textContent=' / '+LEVELS[idx].optimal;document.getElementById('levelTitle').textContent=TITLES[idx];document.getElementById('description').textContent=DESCRIPTIONS[idx];board.replaceChildren();for(let i=0;i<36;i++){let el=document.createElement('div');el.className='cell';if(LEVELS[idx].walls.includes(i))el.classList.add('wall');if(LEVELS[idx].goals.includes(i))el.classList.add('goal');el.dataset.pos=i;board.append(el)}let layer=document.createElement('div');layer.className='pieces';layer.id='pieces';board.append(layer);pieces=[];createPiece('player',-1);LEVELS[idx].balls.forEach((_,i)=>createPiece('ball',i,state.pols[i]));render(false)}
 function render(animated=true,activated=[]){
  document.getElementById('moves').textContent=state.moves;
  const pole=state.mag===0?'N':'S',nextPole=state.mag===0?'S':'N',isS=state.mag===1;
@@ -605,9 +667,9 @@ const newly=state.filled.filter(i=>!before.filled.includes(i));
 if(output.active.length>=2)effectAt('multi-pop',null,`${output.active.length}개 동시 반응!`);
 if(newly.length){setTimeout(()=>{for(const i of newly)effectAt('burst',state.balls[i],'✓')},120)}
 sfx(newly.length?'goal':action===4?'flip':output.active.length?'pull':'step');haptic(newly.length?[14,35,18]:8);
-setTimeout(()=>{busy=false;render(true);if(state.filled.length===LEVELS[levelIndex].balls.length){lock=true;setTimeout(showWin,250)}},action===4?420:165)}
+setTimeout(()=>{busy=false;render(true);if(state.filled.length===LEVELS[levelIndex].balls.length){lock=true;board.classList.remove('stage-clear-burst');void board.offsetWidth;board.classList.add('stage-clear-burst');document.querySelector('.game-shell')?.classList.add('stage-clear-shell');setTimeout(showWin,560)}},action===4?420:165)}
 function undo(){if(!history.length||busy||lock||itemMode)return;sfx('click');state=history.pop();render();renderItemButtons()}
-function reset(){if(busy)return;sfx('click');state=initial(LEVELS[levelIndex]);history=[];lock=false;hintUsedRun=false;itemMode=null;itemSelection=null;renderItemMode();overlay.replaceChildren();render();renderItemButtons()}
+function reset(){if(busy)return;sfx('click');board.classList.remove('stage-clear-burst');document.querySelector('.game-shell')?.classList.remove('stage-clear-shell');state=initial(LEVELS[levelIndex]);history=[];lock=false;hintUsedRun=false;itemMode=null;itemSelection=null;renderItemMode();overlay.replaceChildren();render();renderItemButtons()}
 function starCount(){const ideal=LEVELS[levelIndex].optimal;return state.moves<=ideal+1?3:state.moves<=ideal+4?2:1}
 function showWin(){
   sfx('win');haptic([25,45,30]);
@@ -618,18 +680,30 @@ function showWin(){
   const improved=!assistedRun&&stars>reward.prev;
   const newTurnRecord=!assistedRun&&state.moves===(saved.bestTurns[levelIndex]||state.moves);
   const congratulation=improved?'새로운 별 기록!':newTurnRecord?'최고 턴 기록!':'퍼즐 해결!';
-  const shownStars=Array.from({length:3},(_,i)=>`<span class="v84-star ${i<stars?'earned':''}" style="--n:${i}" aria-hidden="true">★</span>`).join('');
-  const confetti=Array.from({length:22},(_,i)=>`<i style="--x:${(i*37+9)%97}%;--c:${['#ef6b6d','#5a94df','#f2bb55','#a16fe7'][i%4]};--delay:${(i%6)*.042}s;--duration:${.65+(i%5)*.11}s;--rot:${i*29}deg;--drift:${(i%2?1:-1)*(10+i%4*8)}px"></i>`).join('');
-  overlay.innerHTML=`<div class="modal-back v84-back"><section class="modal win v84-clear" role="dialog" aria-modal="true" aria-label="스테이지 클리어"><div class="confetti" aria-hidden="true">${confetti}</div>
-    <div class="v84-ribbon">스테이지 클리어!</div>${assistedRun?`<div class="v9-assist">🧲 아이템 도움 클리어 · 일반 별/점수 기록 제외</div>`:``}
-    <div class="v84-stars" role="img" aria-label="별 ${stars}개 획득">${shownStars}</div>
-    <div class="v84-character"><span class="v84-spark s1">✦</span><span class="v84-spark s2">✦</span><span class="v84-spark s3">✦</span><img src="assets/jaseogi.png" alt="기뻐하는 자석이"></div>
-    <div class="v84-reward"><span class="v84-coin" aria-hidden="true">★</span><span>획득 코인</span><strong>+${fmt(reward.gainedCoins)}</strong></div>
-    <div class="v84-record"><div class="v84-record-title">✦ 이번 스테이지 기록 ✦</div><div class="v84-record-grid"><div class="v84-record-item"><span>이동 횟수</span><strong>${state.moves}턴</strong><small>최소 ${LEVELS[levelIndex].optimal}턴</small></div><div class="v84-record-item"><span>최고 점수</span><strong>${fmt(saved.bestScores[levelIndex])}점</strong><small>이번 추가 +${fmt(reward.gainedScore)}점</small></div></div>${improved||newTurnRecord?`<span class="v84-record-badge">🏆 ${congratulation}</span>`:''}</div>
-    ${missionUpdates.length?`<p class="v84-reward-caption">🎁 일일 미션 진행! ${missionUpdates.join(" · ")}</p>`:""}
-    <p class="v84-reward-caption">${assistedRun?'특수 아이템 사용 판은 별·코인·일반 최단 턴 기록에서 제외돼요.':reward.gainedCoins?'별 기록 갱신 보상이 지급됐어요!':'이미 획득한 코인은 중복 지급되지 않아요.'} · 보유 ${fmt(saved.coins)}코인</p>
-    <div class="v84-actions"><button type="button" class="v84-retry" id="winRetry">↻ 다시하기</button><button type="button" class="v84-next" id="winNext">▶ ${isLast?'스테이지 선택':'다음 스테이지'}</button></div>
-    <button type="button" class="v84-back-levels" id="winLevels">스테이지 선택으로</button>
+  const subtitle=stars===3?'완벽한 자기력 컨트롤!':stars===2?'멋진 전략으로 성공했어요!':'첫 클리어를 축하해요!';
+  const shownStars=Array.from({length:3},(_,i)=>`<span class="v12-star ${i<stars?'earned':''}" style="--n:${i}" aria-hidden="true">★</span>`).join('');
+  const confetti=Array.from({length:30},(_,i)=>`<i style="--x:${(i*37+9)%97}%;--c:${['#ef6b6d','#5a94df','#f2bb55','#a16fe7','#65c6aa'][i%5]};--delay:${(i%7)*.045}s;--duration:${.72+(i%5)*.12}s;--rot:${i*29}deg;--drift:${(i%2?1:-1)*(10+i%4*8)}px"></i>`).join('');
+  const bestTurns=saved.bestTurns[levelIndex]||null;
+  const bestTurnsText=bestTurns?`${bestTurns}턴`:assistedRun?'기록 제외':`${state.moves}턴`;
+  const bestScoreText=assistedRun&&!saved.bestScores[levelIndex]?'기록 제외':`${fmt(saved.bestScores[levelIndex]||0)}점`;
+  const rewardNote=assistedRun?'아이템 도움으로 클리어했어요. 이번 판은 일반 점수와 코인 보상에서 제외돼요.':reward.gainedCoins?'별 기록 갱신 보상이 지급됐어요!':'이미 받은 최고 보상은 중복 지급되지 않아요.';
+  overlay.innerHTML=`<div class="modal-back v12-back"><section class="modal win v12-clear" role="dialog" aria-modal="true" aria-label="스테이지 클리어">
+    <div class="confetti" aria-hidden="true">${confetti}</div>
+    <div class="v12-topline"><span class="v12-world">WORLD 01 · STAGE ${String(levelIndex+1).padStart(2,'0')}</span><span class="v12-complete">✦ MISSION COMPLETE</span></div>
+    <h2 class="v12-title">스테이지 클리어!</h2><p class="v12-subtitle">${subtitle}</p>
+    ${assistedRun?`<div class="v12-assist">🧲 아이템 도움 클리어</div>`:``}
+    <div class="v12-star-area"><div class="v12-star-label">획득한 별</div><div class="v12-stars" role="img" aria-label="별 ${stars}개 획득">${shownStars}</div></div>
+    <div class="v12-hero" aria-label="기뻐하는 자석이"><span class="v12-spark a">✦</span><span class="v12-spark b">✧</span><span class="v12-spark c">✦</span><span class="v12-spark d">✧</span><img src="assets/jaseogi.png" alt="기뻐하는 자석이"></div>
+    <div class="v12-rewards">
+      <div class="v12-reward-card score"><span class="v12-reward-icon" aria-hidden="true">🏆</span><span class="v12-reward-label">획득 점수</span><strong>+${fmt(reward.gainedScore)}</strong></div>
+      <div class="v12-reward-card coin"><span class="v12-reward-icon" aria-hidden="true">🪙</span><span class="v12-reward-label">획득 코인</span><strong>+${fmt(reward.gainedCoins)}</strong></div>
+    </div>
+    <div class="v12-record"><div class="v12-record-item"><small>이번 이동 횟수</small><strong>${state.moves}턴</strong><em>목표 ${LEVELS[levelIndex].optimal}턴</em></div><div class="v12-record-item"><small>나의 최고 기록</small><strong>${bestTurnsText}</strong><em>최고 점수 ${bestScoreText}</em></div></div>
+    ${improved||newTurnRecord?`<div class="v12-record-badge">🏅 ${congratulation}</div>`:''}
+    ${missionUpdates.length?`<p class="v12-note">🎁 일일 미션 진행! ${missionUpdates.join(' · ')}</p>`:''}
+    <p class="v12-note">${rewardNote}</p><div class="v12-wallet">🪙 현재 보유 코인 ${fmt(saved.coins)}</div>
+    <div class="v12-actions"><button type="button" class="v12-retry" id="winRetry">↻ 다시 도전</button><button type="button" class="v12-next" id="winNext">${isLast?'스테이지 선택':'다음 스테이지'}　▶</button></div>
+    <button type="button" class="v12-levels" id="winLevels">스테이지 목록으로</button>
   </section></div>`;
   document.getElementById('winRetry').onclick=()=>loadLevel(levelIndex);
   document.getElementById('winNext').onclick=()=>isLast?showLevels(0):loadLevel(levelIndex+1);
