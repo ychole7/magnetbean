@@ -295,6 +295,56 @@ body[data-board-theme="forest"] .game-shell .board{background:#86bb8c}body[data-
 .v9-items .v9-item small{font-size:10px;line-height:1.1;color:#9377b7;font-weight:800}
 .v9-items .v9-item.active .v9-icon{background:#fff6d9;color:#9b62b9}
 @media(max-width:360px){.game-controls,.v9-items{gap:6px}.game-control{font-size:12px;min-height:67px}.v9-items .v9-item-name{font-size:11px}}
+
+/* V11.2 — thumb-friendly grid controls and unmistakable active polarity */
+.game-controls{display:grid;grid-template-columns:minmax(104px,.82fr) minmax(0,1.38fr);gap:10px;align-items:stretch;width:100%;margin-top:0}
+.direction-pad{width:100%;max-width:122px;aspect-ratio:1;align-self:center;justify-self:center;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:4px;padding:5px;border-radius:19px;background:linear-gradient(145deg,#f5edff,#e7d9fb);border:2px solid #fff;box-shadow:0 4px 0 #cbb8e7,0 7px 12px #6c4a9a20;touch-action:manipulation}
+.direction-key{min-width:0;min-height:0;border:1px solid #fff;border-radius:12px;background:linear-gradient(#b996f2,#8056cb);color:#fff;font-size:24px;line-height:1;font-weight:1000;box-shadow:0 3px 0 #6844a8;display:grid;place-items:center;padding:0;touch-action:manipulation;transition:transform .08s,box-shadow .08s}
+.direction-key:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #6844a8}
+.direction-key:disabled{opacity:.42}
+.dir-up{grid-area:1/2}.dir-left{grid-area:2/1}.dir-right{grid-area:2/3}.dir-down{grid-area:3/2}
+.dpad-center{grid-area:2/2;display:grid;place-items:center;border-radius:11px;background:#fff8;border:1px solid #fff;color:#9878c9;font-size:17px}
+.game-action-stack{min-width:0;display:grid;grid-template-rows:auto minmax(47px,1fr) auto;gap:6px}
+.pole-status{min-width:0;display:flex;align-items:center;gap:8px;padding:5px 9px;border-radius:14px;background:linear-gradient(110deg,#fff0f1,#ffe6eb);border:2px solid #ffc4cf;box-shadow:0 2px 0 #edc0d0;color:#c93d5c;transition:background .25s,border-color .25s,color .25s}
+.pole-status.is-s{background:linear-gradient(110deg,#edf5ff,#e1edff);border-color:#b9d3ff;box-shadow:0 2px 0 #c5d8f5;color:#316cc4}
+.pole-status-mark{width:29px;height:29px;flex:none;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#ff8795,#e83e61);border:2px solid #fff;color:#fff;font-size:16px;font-weight:1000;box-shadow:0 2px 5px #d9436340}
+.pole-status.is-s .pole-status-mark{background:linear-gradient(145deg,#83c3ff,#3477d6);box-shadow:0 2px 5px #3477d640}
+.pole-status-copy{min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.1}
+.pole-status-copy strong{font-size:13px;font-weight:1000;white-space:nowrap}
+.pole-status-copy small{font-size:9px;font-weight:800;opacity:.72;white-space:nowrap}
+.game-action-stack .game-flip{min-height:48px;height:auto;flex-direction:row;gap:7px;padding:5px 8px;font-size:13px;border-radius:15px;background:linear-gradient(115deg,#f45d7b,#8060e2);box-shadow:0 4px 0 #6950b4}
+.flip-flow{display:flex;align-items:center;gap:4px}
+.flip-flow b{width:23px;height:23px;display:grid;place-items:center;border:2px solid #fff;border-radius:8px;background:#fff;color:#df5269;font-size:13px;line-height:1;box-shadow:0 2px 4px #37225b30}
+.flip-flow b:last-child{color:#397bd5}
+.flip-flow svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+.secondary-controls{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.game-action-stack .compact-control{min-height:30px;height:auto;padding:4px 5px;flex-direction:row;gap:4px;border-radius:10px;font-size:10px;box-shadow:0 2px 0 #a58ac7}
+.compact-glyph{font-size:17px;line-height:1;font-weight:900}
+.game-action-stack .compact-control:active:not(:disabled){transform:translateY(2px);box-shadow:0 0 0 #a58ac7}
+.game-action-stack .compact-control:disabled{opacity:.42}
+.player{overflow:visible;cursor:default}
+.player .mascot-art{position:relative;z-index:1}
+.player.pole-n{--active-pole:#ff506e;--active-pole-soft:#ff8b9c;--active-pole-glow:#ff4c6d88}
+.player.pole-s{--active-pole:#438bea;--active-pole-soft:#8fc5ff;--active-pole-glow:#3989ff88}
+.player:before{content:'';position:absolute;z-index:0;inset:4%;border:2px solid var(--active-pole);border-radius:40%;box-shadow:0 0 0 3px color-mix(in srgb,var(--active-pole-soft) 38%,transparent),0 0 13px var(--active-pole-glow);opacity:.72;pointer-events:none;transition:border-color .24s,box-shadow .24s,opacity .24s}
+.player .pole-badge{position:absolute;z-index:5;top:-3%;right:-3%;width:clamp(19px,5vw,22px);height:clamp(19px,5vw,22px);display:grid;place-items:center;border:2px solid #fff;border-radius:7px;background:linear-gradient(145deg,#ff8795,#e83e61);color:#fff;font-size:11px;font-weight:1000;line-height:1;box-shadow:0 2px 0 #a82e51,0 0 0 2px #ffffffa8,0 3px 9px #e34b6b55;pointer-events:none}
+.player.pole-s .pole-badge{background:linear-gradient(145deg,#83c3ff,#3477d6);box-shadow:0 2px 0 #2458a6,0 0 0 2px #ffffffa8,0 3px 9px #3989ff55}
+.player.flip-motion .mascot-art{animation:magnetPolarityShift .42s cubic-bezier(.18,.85,.25,1) both}
+.player.flip-motion:before{animation:poleAuraBurst .42s ease-out both}
+.player.flip-motion .pole-badge{animation:poleBadgePop .42s cubic-bezier(.18,1.5,.35,1) both}
+@keyframes magnetPolarityShift{0%{transform:scale(1) rotate(0)}22%{transform:scale(.82,.9) rotate(-9deg)}48%{transform:scale(1.12,.88) rotate(8deg)}72%{transform:scale(.96,1.06) rotate(-3deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes poleAuraBurst{0%{opacity:.25;transform:scale(.8);box-shadow:0 0 0 0 var(--active-pole-glow)}48%{opacity:1;transform:scale(1.13);box-shadow:0 0 0 7px var(--active-pole-glow),0 0 20px var(--active-pole-glow)}100%{opacity:.72;transform:scale(1);box-shadow:0 0 0 3px color-mix(in srgb,var(--active-pole-soft) 38%,transparent),0 0 13px var(--active-pole-glow)}}
+@keyframes poleBadgePop{0%{transform:scale(.55) rotate(-18deg)}42%{transform:scale(1.28) rotate(12deg)}72%{transform:scale(.92) rotate(-4deg)}100%{transform:scale(1) rotate(0)}}
+.player .pole-spark{top:-24%;left:50%;font-size:11px;padding:3px 8px;border:2px solid var(--active-pole);color:var(--active-pole);box-shadow:0 2px 7px var(--active-pole-glow);animation:poleSparkV112 .44s ease-out forwards}
+@keyframes poleSparkV112{0%{opacity:0;translate:0 9px;scale:.7}24%{opacity:1;translate:0 0;scale:1.08}72%{opacity:1}100%{opacity:0;translate:0 -13px;scale:.94}}
+.player .pole-wave{position:absolute;z-index:0;left:50%;top:50%;width:38%;height:38%;border:3px solid var(--active-pole);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;animation:poleWaveV112 .44s ease-out forwards}
+@keyframes poleWaveV112{from{opacity:.85;scale:.55}to{opacity:0;scale:2.8}}
+.v9-items{margin-top:9px}
+.v9-items .v9-item{min-height:64px}
+@media(max-width:370px){.game-controls{grid-template-columns:minmax(96px,.78fr) minmax(0,1.42fr);gap:7px}.direction-pad{max-width:110px;padding:4px;gap:3px}.direction-key{font-size:21px;border-radius:10px}.pole-status{gap:6px;padding:4px 6px}.pole-status-mark{width:26px;height:26px}.pole-status-copy strong{font-size:12px}.pole-status-copy small{font-size:8px}.game-action-stack .game-flip{font-size:12px;gap:5px}.flip-flow b{width:21px;height:21px}.game-action-stack .compact-control{font-size:9px}}
+@media(max-height:740px){.game-controls{gap:7px}.direction-pad{max-width:104px}.game-action-stack{gap:4px}.pole-status{padding:3px 7px}.game-action-stack .game-flip{min-height:43px}.game-action-stack .compact-control{min-height:27px}.v9-items .v9-item{min-height:58px}.v9-items{margin-top:7px}}
+@media(prefers-reduced-motion:reduce){.player.flip-motion .mascot-art,.player.flip-motion:before,.player.flip-motion .pole-badge,.player .pole-spark,.player .pole-wave{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -311,12 +361,30 @@ body[data-board-theme="forest"] .game-shell .board{background:#86bb8c}body[data-
   </section>
   <div class="game-level-label"><span class="eyebrow" id="world">WORLD 01 · 자력 실험실</span><strong id="levelTitle">첫 번째 끌림</strong></div>
   <div class="shell game-shell"><div class="board" id="board" aria-label="6x6 자석 퍼즐 게임판"></div></div>
-  <div class="hint-strip"><span class="dot"></span><span id="description">스와이프로 이동하고, 자석을 탭하면 극이 바뀌어요!</span></div>
-  <div class="game-controls">
-    <button class="game-control game-undo" id="undo" type="button"><span class="action-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-2"/></svg></span><span>되돌리기</span></button>
-    <button class="game-control game-flip" id="flip" type="button" aria-label="극성 전환"><span class="action-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h15l-3-3"/><path d="m19 7-3 3"/><path d="M20 17H5l3-3"/><path d="m5 17 3 3"/></svg></span><span>극성 전환</span></button>
-    <button class="game-control game-restart" id="restart" type="button"><span class="action-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.6 6.4"/><path d="M3 4v7h7"/></svg></span><span>다시하기</span></button>
-  </div>
+  <div class="hint-strip"><span class="dot"></span><span id="description">방향 버튼 또는 스와이프로 이동하고, 극성 전환 버튼으로 N/S를 바꿔요.</span></div>
+  <section class="game-controls" aria-label="게임 조작">
+    <div class="direction-pad" role="group" aria-label="자석이 이동 방향">
+      <button class="direction-key dir-up" type="button" data-move="0" aria-label="위로 한 칸">↑</button>
+      <button class="direction-key dir-left" type="button" data-move="3" aria-label="왼쪽으로 한 칸">←</button>
+      <span class="dpad-center" aria-hidden="true"><span>✦</span></span>
+      <button class="direction-key dir-right" type="button" data-move="1" aria-label="오른쪽으로 한 칸">→</button>
+      <button class="direction-key dir-down" type="button" data-move="2" aria-label="아래로 한 칸">↓</button>
+    </div>
+    <div class="game-action-stack">
+      <div class="pole-status is-n" id="poleStatus" aria-live="polite">
+        <span class="pole-status-mark" id="poleStatusMark">N</span>
+        <span class="pole-status-copy"><strong id="poleStatusTitle">현재 N극</strong><small>자석이의 활성 극성</small></span>
+      </div>
+      <button class="game-control game-flip" id="flip" type="button" aria-label="현재 N극, 누르면 S극으로 전환">
+        <span class="flip-flow" aria-hidden="true"><b id="flipFrom">N</b><svg viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><b id="flipTo">S</b></span>
+        <span>극성 전환</span>
+      </button>
+      <div class="secondary-controls">
+        <button class="game-control compact-control" id="undo" type="button" disabled><span class="compact-glyph" aria-hidden="true">↶</span><span>되돌리기</span></button>
+        <button class="game-control compact-control" id="restart" type="button"><span class="compact-glyph" aria-hidden="true">↻</span><span>다시하기</span></button>
+      </div>
+    </div>
+  </section>
   <div class="v9-items" id="gameItems" aria-label="퍼즐 아이템"></div>
   <div class="v9-mode" id="itemMode" hidden></div>
   
@@ -437,14 +505,30 @@ function settingsMarkup(){return `<h2>⚙️ 게임 설정</h2><p class="v11-cap
  <div class="v11-settings">
  <div class="v11-setting"><div><strong>🎵 효과음</strong><small>자석 이동 · 극성 전환 · 구슬 · 클리어</small></div><button type="button" role="switch" aria-label="효과음" aria-checked="${saved.preferences.sound}" class="v11-switch ${saved.preferences.sound?'is-on':''}" id="pref-sound"><span></span></button></div>
  <div class="v11-setting"><div><strong>📳 진동</strong><small>움직임 · 구멍 성공 · 클리어</small></div><button type="button" role="switch" aria-label="진동" aria-checked="${saved.preferences.haptic}" class="v11-switch ${saved.preferences.haptic?'is-on':''}" id="pref-haptic"><span></span></button></div>
- </div><p class="v11-note">설정은 이 기기에 자동 저장돼요. iPhone에서는 웹 브라우저 정책에 따라 진동이 지원되지 않을 수 있어요.</p><div class="tutorial-card">🧲 한 번에 한 칸 이동하거나 극성을 바꿔 구슬을 구멍에 넣어주세요.<br>❤️ 하트 제한 없이 자유롭게 플레이할 수 있어요.</div>`}
+ </div><p class="v11-note">설정은 이 기기에 자동 저장돼요. iPhone에서는 웹 브라우저 정책에 따라 진동이 지원되지 않을 수 있어요.</p><div class="tutorial-card">🧲 방향 버튼 또는 스와이프로 한 칸 이동하고, 극성 전환 버튼으로 N/S를 바꿔 구슬을 구멍에 넣어주세요.<br>❤️ 하트 제한 없이 자유롭게 플레이할 수 있어요.</div>`}
 function initial(l){return {player:l.player,mag:l.mag,balls:l.balls.slice(),pols:l.pols.slice(),filled:[],moves:0}}
 function copy(s){return {player:s.player,mag:s.mag,balls:s.balls.slice(),pols:s.pols.slice(),filled:s.filled.slice(),moves:s.moves}}
 function position(element,pos){element.style.setProperty('--row',Math.floor(pos/6));element.style.setProperty('--col',pos%6)}
 let pieces=[];
-function createPiece(kind,index,pol){let el=document.createElement('div');el.className='piece '+(kind==='player'?'player':'ball');if(kind==='player')el.innerHTML=MASCOT_SVG;else el.innerHTML=`<div class="orb ${pol?'s':'n'}">${pol?'S':'N'}</div>`;el.dataset.index=index;if(kind==='player')el.setAttribute('aria-label','자석이 캐릭터 · 탭하여 극 바꾸기');document.getElementById('pieces').append(el);pieces.push(el);if(kind==='player')el.addEventListener('click',e=>{e.stopPropagation();if(!itemMode)act(4)});return el}
+function createPiece(kind,index,pol){let el=document.createElement('div');el.className='piece '+(kind==='player'?'player':'ball');if(kind==='player')el.innerHTML=MASCOT_SVG+'<span class="pole-badge" aria-hidden="true">N</span>';else el.innerHTML=`<div class="orb ${pol?'s':'n'}">${pol?'S':'N'}</div>`;el.dataset.index=index;if(kind==='player')el.setAttribute('aria-label','자석이 캐릭터 · 현재 N극');document.getElementById('pieces').append(el);pieces.push(el);return el}
 function loadLevel(idx){if(idx<0||idx>=LEVELS.length||idx>=saved.unlocked)return;levelIndex=idx;updateHud();state=initial(LEVELS[idx]);history=[];busy=false;lock=false;assistedRun=false;hintUsedRun=false;itemMode=null;itemSelection=null;renderItemMode();overlay.replaceChildren();document.getElementById('world').textContent='WORLD 01 · 자력 실험실';document.getElementById('stageNum').textContent=idx+1;document.getElementById('turnTarget').textContent=' / '+LEVELS[idx].optimal;document.getElementById('levelTitle').textContent=TITLES[idx];document.getElementById('description').textContent=DESCRIPTIONS[idx];board.replaceChildren();for(let i=0;i<36;i++){let el=document.createElement('div');el.className='cell';if(LEVELS[idx].walls.includes(i))el.classList.add('wall');if(LEVELS[idx].goals.includes(i))el.classList.add('goal');el.dataset.pos=i;board.append(el)}let layer=document.createElement('div');layer.className='pieces';layer.id='pieces';board.append(layer);pieces=[];createPiece('player',-1);LEVELS[idx].balls.forEach((_,i)=>createPiece('ball',i,state.pols[i]));render(false)}
-function render(animated=true,activated=[]){document.getElementById('moves').textContent=state.moves;const flipButton=document.getElementById('flip');if(flipButton)flipButton.setAttribute('aria-label',state.mag===0?'극성 전환: 현재 N극, 누르면 S극':'극성 전환: 현재 S극, 누르면 N극');const predicted=state.moves<=LEVELS[levelIndex].optimal+1?3:state.moves<=LEVELS[levelIndex].optimal+4?2:1;const meter=document.getElementById('starMeter');meter.setAttribute('aria-label','현재 예상 별 '+predicted+'개');[...meter.children].forEach((star,i)=>star.classList.toggle('lost',i>=predicted));document.getElementById('undo').disabled=!history.length||busy;const els=board.querySelectorAll('.cell');els.forEach((el,i)=>{el.classList.toggle('filled',state.filled.some(j=>state.balls[j]===i))});pieces.forEach((el,i)=>{const isPlayer=i===0;const ballIdx=i-1;if(!animated)el.style.transition='none';position(el,isPlayer?state.player:state.balls[ballIdx]);el.classList.toggle('disappear',!isPlayer&&state.filled.includes(ballIdx));el.classList.toggle('activated',!isPlayer&&activated.includes(ballIdx));if(!isPlayer){const orb=el.querySelector('.orb');orb.classList.toggle('s',state.pols[ballIdx]===1);orb.classList.toggle('n',state.pols[ballIdx]===0);orb.textContent=state.pols[ballIdx]?'S':'N';el.classList.toggle('v9-target',itemMode!==null&&!state.filled.includes(ballIdx)&&itemSelection===ballIdx)}if(isPlayer){el.classList.toggle('pole-s',state.mag===1);el.classList.toggle('pole-n',state.mag===0)}if(!animated)requestAnimationFrame(()=>el.style.transition='')});renderItemButtons()}
+function render(animated=true,activated=[]){
+ document.getElementById('moves').textContent=state.moves;
+ const pole=state.mag===0?'N':'S',nextPole=state.mag===0?'S':'N',isS=state.mag===1;
+ const flipButton=document.getElementById('flip');
+ if(flipButton)flipButton.setAttribute('aria-label',`현재 ${pole}극, 누르면 ${nextPole}극으로 전환`);
+ const status=document.getElementById('poleStatus');
+ if(status){status.classList.toggle('is-s',isS);status.classList.toggle('is-n',!isS);document.getElementById('poleStatusMark').textContent=pole;document.getElementById('poleStatusTitle').textContent=`현재 ${pole}극`;}
+ const from=document.getElementById('flipFrom'),to=document.getElementById('flipTo');if(from)from.textContent=pole;if(to)to.textContent=nextPole;
+ const player=pieces[0];if(player){player.setAttribute('aria-label',`자석이 캐릭터 · 현재 ${pole}극`);const badge=player.querySelector('.pole-badge');if(badge)badge.textContent=pole;}
+ const predicted=state.moves<=LEVELS[levelIndex].optimal+1?3:state.moves<=LEVELS[levelIndex].optimal+4?2:1;
+ const meter=document.getElementById('starMeter');meter.setAttribute('aria-label','현재 예상 별 '+predicted+'개');[...meter.children].forEach((star,i)=>star.classList.toggle('lost',i>=predicted));
+ document.getElementById('undo').disabled=!history.length||busy;
+ document.querySelectorAll('[data-move]').forEach(button=>button.disabled=busy||lock||!!itemMode);
+ const els=board.querySelectorAll('.cell');els.forEach((el,i)=>{el.classList.toggle('filled',state.filled.some(j=>state.balls[j]===i))});
+ pieces.forEach((el,i)=>{const isPlayer=i===0;const ballIdx=i-1;if(!animated)el.style.transition='none';position(el,isPlayer?state.player:state.balls[ballIdx]);el.classList.toggle('disappear',!isPlayer&&state.filled.includes(ballIdx));el.classList.toggle('activated',!isPlayer&&activated.includes(ballIdx));if(!isPlayer){const orb=el.querySelector('.orb');orb.classList.toggle('s',state.pols[ballIdx]===1);orb.classList.toggle('n',state.pols[ballIdx]===0);orb.textContent=state.pols[ballIdx]?'S':'N';el.classList.toggle('v9-target',itemMode!==null&&!state.filled.includes(ballIdx)&&itemSelection===ballIdx)}if(isPlayer){el.classList.toggle('pole-s',isS);el.classList.toggle('pole-n',!isS)}if(!animated)requestAnimationFrame(()=>el.style.transition='')});
+ renderItemButtons()
+}
 function nextState(s,action,level){const t=copy(s),walls=new Set(level.walls),goals=new Set(level.goals);if(action===4)t.mag=1-t.mag;else{let [dr,dc]=DIRS[action],r=Math.floor(t.player/6)+dr,c=t.player%6+dc;if(r<0||r>=6||c<0||c>=6)return null;const newpos=r*6+c;if(walls.has(newpos)||t.balls.some((x,i)=>!t.filled.includes(i)&&x===newpos))return null;t.player=newpos}t.moves++;
 const selected=[];for(const [dr,dc] of DIRS){let r=Math.floor(t.player/6)+dr,c=t.player%6+dc;while(r>=0&&r<6&&c>=0&&c<6){let pos=r*6+c;if(walls.has(pos))break;let i=t.balls.findIndex((x,j)=>x===pos&&!t.filled.includes(j));if(i!==-1){selected.push([i,dr,dc]);break}r+=dr;c+=dc}}
 let moving=new Map(selected.map(([i,dr,dc])=>[i,t.pols[i]===t.mag?[dr,dc]:[-dr,-dc]]));const paths=Object.fromEntries(selected.map(([i])=>[i,[]]));for(let k=0;k<7;k++){let intent=new Map();for(const [i,[dr,dc]] of moving){const r=Math.floor(t.balls[i]/6)+dr,c=t.balls[i]%6+dc;if(r>=0&&r<6&&c>=0&&c<6){const pos=r*6+c;if(!walls.has(pos)&&pos!==t.player)intent.set(i,pos)}}let changed=true;while(changed){changed=false;const counts=new Map();for(const dest of intent.values())counts.set(dest,(counts.get(dest)||0)+1);for(const [i,dest] of intent){const other=t.balls.findIndex((x,j)=>j!==i&&!t.filled.includes(j)&&x===dest);if(counts.get(dest)>1||(other!==-1&&!intent.has(other))){intent.delete(i);changed=true}}}if(intent.size===0)break;const oldFilledGoals=new Set(t.filled.map(i=>t.balls[i]));for(const [i,dest] of intent){t.balls[i]=dest;paths[i].push(dest)}for(const [i,dest] of intent){if(goals.has(dest)&&!oldFilledGoals.has(dest))t.filled.push(i)}moving=new Map([...moving].filter(([i])=>intent.has(i)&&!t.filled.includes(i)))}return {state:t,active:selected.map(([i])=>i),paths}}
@@ -453,14 +537,14 @@ function pulseAt(pos){board.style.setProperty('--pulse-row',Math.floor(pos/6));b
 function movementPolish(action,output,before){
   const player=pieces[0];
   player.classList.remove('step-motion','flip-motion');
-  // Restart the tiny movement animation on repeated taps; no additional input lock.
   void player.offsetWidth;
   player.classList.add(action===4?'flip-motion':'step-motion');
-  setTimeout(()=>player.classList.remove('step-motion','flip-motion'),160);
+  setTimeout(()=>player.classList.remove('step-motion','flip-motion'),action===4?460:180);
   if(action===4){
     const bubble=document.createElement('span');
-    bubble.className='pole-spark';bubble.textContent=state.mag===0?'N극!':'S극!';
-    player.append(bubble);setTimeout(()=>bubble.remove(),230);
+    bubble.className='pole-spark';bubble.textContent=state.mag===0?'N극 활성화':'S극 활성화';
+    player.append(bubble);setTimeout(()=>bubble.remove(),470);
+    const wave=document.createElement('span');wave.className='pole-wave';wave.setAttribute('aria-hidden','true');player.append(wave);setTimeout(()=>wave.remove(),470);
   }
   const width=board.clientWidth, cell=(width-10-5*4)/6, step=cell+4;
   const center=pos=>({x:5+cell/2+(pos%6)*step,y:5+cell/2+Math.floor(pos/6)*step});
@@ -480,7 +564,7 @@ const newly=state.filled.filter(i=>!before.filled.includes(i));
 if(output.active.length>=2)effectAt('multi-pop',null,`${output.active.length}개 동시 반응!`);
 if(newly.length){setTimeout(()=>{for(const i of newly)effectAt('burst',state.balls[i],'✓')},120)}
 sfx(newly.length?'goal':action===4?'flip':output.active.length?'pull':'step');haptic(newly.length?[14,35,18]:8);
-setTimeout(()=>{busy=false;render(true);if(state.filled.length===LEVELS[levelIndex].balls.length){lock=true;setTimeout(showWin,250)}},165)}
+setTimeout(()=>{busy=false;render(true);if(state.filled.length===LEVELS[levelIndex].balls.length){lock=true;setTimeout(showWin,250)}},action===4?420:165)}
 function undo(){if(!history.length||busy||lock||itemMode)return;sfx('click');state=history.pop();render();renderItemButtons()}
 function reset(){if(busy)return;sfx('click');state=initial(LEVELS[levelIndex]);history=[];lock=false;hintUsedRun=false;itemMode=null;itemSelection=null;renderItemMode();overlay.replaceChildren();render();renderItemButtons()}
 function starCount(){const ideal=LEVELS[levelIndex].optimal;return state.moves<=ideal+1?3:state.moves<=ideal+4?2:1}
@@ -593,7 +677,7 @@ function showLevels(world=stageHubWorld){
 }
 let toastTimer;function toast(message){document.querySelector('.notification')?.remove();let el=document.createElement('div');el.className='notification';el.textContent=message;document.body.append(el);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.remove(),1900)}
 let start=null;board.addEventListener('pointerdown',e=>{start={x:e.clientX,y:e.clientY,time:Date.now()}});board.addEventListener('pointerup',e=>{if(!start)return;if(itemMode){let rect=board.getBoundingClientRect(),gap=4,pad=5,unit=(rect.width-10-5*gap)/6;let col=Math.floor((e.clientX-rect.left-pad)/(unit+gap)),row=Math.floor((e.clientY-rect.top-pad)/(unit+gap));if(col>=0&&col<6&&row>=0&&row<6)pickBallAt(row*6+col);start=null;return}let dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.hypot(dx,dy)>20){act(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0))}else if(e.target.closest('.player')){}else{let rect=board.getBoundingClientRect(),gap=4,pad=5,unit=(rect.width-10-5*gap)/6;let col=Math.floor((e.clientX-rect.left-pad)/(unit+gap)),row=Math.floor((e.clientY-rect.top-pad)/(unit+gap)),pr=Math.floor(state.player/6),pc=state.player%6;let deltaR=row-pr,deltaC=col-pc;if(deltaR===0&&Math.abs(deltaC)===1)act(deltaC>0?1:3);else if(deltaC===0&&Math.abs(deltaR)===1)act(deltaR>0?2:0)}start=null});board.addEventListener('pointercancel',()=>start=null);
-document.addEventListener('keydown',e=>{if(overlay.children.length)return;const map={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3,w:0,d:1,s:2,a:3,' ':4,Enter:4};if(map[e.key]!==undefined){e.preventDefault();act(map[e.key])}else if(e.key==='Backspace'){e.preventDefault();undo()}else if(e.key==='r'||e.key==='R')reset()});document.getElementById('undo').onclick=undo;document.getElementById('flip').onclick=()=>act(4);document.getElementById('restart').onclick=reset;document.getElementById('selectLevel').onclick=()=>showLevels(0);
+document.addEventListener('keydown',e=>{if(overlay.children.length)return;const map={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3,w:0,d:1,s:2,a:3,' ':4,Enter:4};if(map[e.key]!==undefined){e.preventDefault();act(map[e.key])}else if(e.key==='Backspace'){e.preventDefault();undo()}else if(e.key==='r'||e.key==='R')reset()});document.querySelectorAll('[data-move]').forEach(button=>button.addEventListener('click',()=>act(Number(button.dataset.move))));document.getElementById('undo').onclick=undo;document.getElementById('flip').onclick=()=>act(4);document.getElementById('restart').onclick=reset;document.getElementById('selectLevel').onclick=()=>showLevels(0);
 
 function showHome(){
   busy=false;lock=false;updateHud();
