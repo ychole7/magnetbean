@@ -765,6 +765,23 @@ body{background:#182746 url('/assets/magnet-lab-bg.svg') center top/cover fixed 
  .app{background:linear-gradient(180deg,#18274718,#281b4330);padding-left:8px;padding-right:8px}
 }
 
+
+/* V19.1 — visual polish: quieter backdrop, unified controls */
+body{background-color:#182746}
+.app{background:linear-gradient(180deg,#17274718 0%,#30234a20 55%,#211c3c40 100%)}
+.game-header,.game-status,.game-level-label,.game-shell,.hint-strip,.v15-polarity,.v15-actions,.v15-items{position:relative;z-index:1}
+.hint-strip{background:linear-gradient(180deg,#fff4df,#f3d7ad)!important;border:2px solid #ffe7bd!important;color:#60466c!important;box-shadow:0 3px 0 #98613d!important}
+.hint-strip .dot{background:#b17ad8!important}
+.v15-polarity .v15-swap{color:#fff0c5!important;text-shadow:0 2px 3px #76502c}
+.v15-actions #undo:disabled{opacity:1!important;background:linear-gradient(145deg,#82639f,#60447e)!important;color:#f5e9ff!important;border:2px solid #d8b9ef!important;box-shadow:0 4px 0 #49335f!important;filter:saturate(.65)}
+.v15-actions #undo:disabled .compact-glyph,.v15-actions #undo:disabled span{color:#f5e9ff!important;opacity:.95}
+.v15-actions #undo:not(:disabled){background:linear-gradient(145deg,#a85bd0,#642e91)!important;border-color:#ffe7c0!important;box-shadow:0 5px 0 #603b63!important}
+.v15-actions #restart{background:linear-gradient(145deg,#fff5df,#e8c18a)!important;border:2px solid #fff0ce!important;box-shadow:0 5px 0 #8c583b!important;color:#603b69!important}
+.v15-items .v9-item{background:linear-gradient(145deg,#fff3d9,#e7b879)!important;border:2px solid #ffe9c0!important;box-shadow:0 5px 0 #805039,0 7px 12px #130d2e44!important}
+.v15-items .v9-item-name{color:#51335f!important}
+.v15-items .v9-item small{background:#80508e!important;color:#fff8e8!important}
+.v15-items .v9-icon{color:#70439d!important}
+
 </style>
 </head>
 <body>
