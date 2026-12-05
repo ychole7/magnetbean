@@ -595,8 +595,8 @@ body[data-board-theme="forest"] .game-shell .board{background:#86bb8c}body[data-
 
 /* V15 — direct-access control layout: polarity first, no tools drawer */
 .v15-polarity{width:100%;margin:9px auto 0;max-width:420px}
-.v15-polarity .pole-action{width:100%;min-height:76px;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 18px;border-radius:22px;border:2px solid #b9d5ff;background:linear-gradient(110deg,#f5f8ff,#e4edff 48%,#f7f3ff);box-shadow:0 5px 0 #b8c9ef,0 8px 16px #6d69b51c}
-.v15-polarity .pole-action.is-n{border-color:#ffc1cf;background:linear-gradient(110deg,#fff4f5,#ffe6ec 48%,#f8f2ff);box-shadow:0 5px 0 #e8b9ca,0 8px 16px #9b65831c}
+.v15-polarity .pole-action{grid-area:auto;align-self:stretch;flex:none;width:100%;height:76px;min-height:76px;max-height:76px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:14px;margin:0;padding:10px 18px;overflow:hidden;border-radius:22px;border:2px solid #b9d5ff;background:linear-gradient(110deg,#f5f8ff,#e4edff 48%,#f7f3ff);box-shadow:0 5px 0 #b8c9ef,0 8px 16px #6d69b51c}
+.v15-polarity .pole-action.is-n{flex-direction:row; height:76px;min-height:76px;max-height:76px;border-color:#ffc1cf;background:linear-gradient(110deg,#fff4f5,#ffe6ec 48%,#f8f2ff);box-shadow:0 5px 0 #e8b9ca,0 8px 16px #9b65831c}
 .v15-polarity .flip-current{width:48px;height:48px;display:grid;place-items:center;flex:none;border:3px solid #fff;border-radius:15px;color:#fff;background:linear-gradient(145deg,#ff8293,#e33e61);font-size:27px;font-weight:1000;box-shadow:0 3px 0 #ce405b,0 3px 9px #e94e6170}
 .v15-polarity .pole-action.is-s .flip-current{background:linear-gradient(145deg,#8ec8ff,#3478d8);box-shadow:0 3px 0 #285db4,0 3px 9px #3478d870}
 .v15-polarity .pole-action-copy{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
@@ -616,8 +616,8 @@ body[data-board-theme="forest"] .game-shell .board{background:#86bb8c}body[data-
 .v15-items .v9-item-name{font-size:10px;line-height:1.1}
 .v15-items .v9-item small{font-size:10px}
 .v15-items .v9-item:disabled{opacity:.42}
-@media(max-width:380px){.v15-polarity .pole-action{min-height:68px;gap:10px}.v15-polarity .flip-current{width:42px;height:42px}.v15-polarity .pole-action-copy strong{font-size:15px}.v15-actions{gap:5px}.v15-items{gap:5px}.v15-items .v9-item-name{font-size:9px}}
-@media(max-height:740px){.v15-polarity{margin-top:6px}.v15-polarity .pole-action{min-height:62px}.v15-actions{margin-top:7px}.v15-actions .v14-action{min-height:51px}.v15-items{margin-top:7px}.v15-items .v9-item{height:56px;min-height:56px}}
+@media(max-width:380px){.v15-polarity .pole-action,.v15-polarity .pole-action.is-n,.v15-polarity .pole-action.is-s{height:68px;min-height:68px;max-height:68px;gap:10px}.v15-polarity .flip-current{width:42px;height:42px}.v15-polarity .pole-action-copy strong{font-size:15px}.v15-actions{gap:5px}.v15-items{gap:5px}.v15-items .v9-item-name{font-size:9px}}
+@media(max-height:740px){.v15-polarity{margin-top:6px}.v15-polarity .pole-action,.v15-polarity .pole-action.is-n,.v15-polarity .pole-action.is-s{height:62px;min-height:62px;max-height:62px}.v15-actions{margin-top:7px}.v15-actions .v14-action{min-height:51px}.v15-items{margin-top:7px}.v15-items .v9-item{height:56px;min-height:56px}}
 
 </style>
 </head>
