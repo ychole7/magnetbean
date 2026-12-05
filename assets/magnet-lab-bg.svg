@@ -10,26 +10,6 @@
 <circle cx="45" cy="245" r="90" fill="url(#glow)" filter="url(#blur)"/>
 <circle cx="385" cy="410" r="105" fill="url(#glow)" filter="url(#blur)"/>
 <circle cx="220" cy="820" r="160" fill="#9b65ff" opacity=".14" filter="url(#blur)"/>
-<g fill="none" stroke="url(#metal)" stroke-width="12" opacity=".22">
- <path d="M-20 160h45v150h34v90"/><path d="M450 185h-38v110h-35v72"/><path d="M-20 600h48v-70h30"/><path d="M450 650h-45v-85h-30"/>
- <path d="M85 -20v95q0 30 28 30h35"/><path d="M335 -20v115q0 28-25 28h-32"/>
-</g>
-<g fill="none" stroke="#ffe3a0" stroke-width="3" opacity=".18">
- <path d="M-20 160h45v150h34v90"/><path d="M450 185h-38v110h-35v72"/><path d="M-20 600h48v-70h30"/><path d="M450 650h-45v-85h-30"/>
-</g>
-<g>
- <path d="M28 255h38v75q0 13-13 13H41q-13 0-13-13z" fill="url(#glass)" stroke="#a9dfff" stroke-width="4"/>
- <ellipse cx="47" cy="255" rx="19" ry="6" fill="#d8f5ff" stroke="#8ccfff" stroke-width="3"/>
- <path d="M31 308h32q-3 25-16 25t-16-25" fill="#c35bff" opacity=".85"/>
- <path d="M365 350h36v95q0 13-13 13h-10q-13 0-13-13z" fill="url(#glass)" stroke="#b4dcff" stroke-width="4"/>
- <ellipse cx="383" cy="350" rx="18" ry="6" fill="#e5f8ff" stroke="#8ccfff" stroke-width="3"/>
- <path d="M368 415h30q-3 29-15 29t-15-29" fill="#f28bff" opacity=".8"/>
- <path d="M82 690h35v75q0 12-12 12H94q-12 0-12-12z" fill="url(#glass)" stroke="#b4dcff" stroke-width="4"/>
- <ellipse cx="99" cy="690" rx="17" ry="6" fill="#e5f8ff" stroke="#8ccfff" stroke-width="3"/>
-</g>
-<g fill="none" stroke="#d8c0ff" stroke-width="3" opacity=".16">
- <path d="M15 440h42v7H15zM365 510h50v7h-50zM18 790h62v7H18zM348 780h62v7h-62z"/>
-</g>
 <g fill="#ffd86e"><circle cx="70" cy="190" r="3"/><circle cx="360" cy="245" r="3"/><circle cx="95" cy="560" r="2"/><circle cx="335" cy="690" r="3"/><path d="M350 120l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g>
 <g fill="#9deaff" opacity=".65"><circle cx="45" cy="470" r="3"/><circle cx="395" cy="570" r="3"/><circle cx="120" cy="845" r="2"/><circle cx="300" cy="250" r="2"/></g>
 <path d="M0 900h430v32H0z" fill="#1b2341" opacity=".45"/>
