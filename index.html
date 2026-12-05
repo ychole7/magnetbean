@@ -782,6 +782,33 @@ body{background-color:#182746}
 .v15-items .v9-item small{background:#80508e!important;color:#fff8e8!important}
 .v15-items .v9-icon{color:#70439d!important}
 
+
+/* V19.2 — clean control backdrop and softer polarity styling */
+.v15-actions #undo:disabled{
+ opacity:1!important;filter:none!important;
+ background:linear-gradient(145deg,#a18bbd,#78618f)!important;
+ color:#fff7ec!important;border:2px solid #f4dfbd!important;
+ box-shadow:0 5px 0 #59446f,0 7px 12px #130d2e44!important;
+}
+.v15-actions #undo:disabled *{color:#fff7ec!important;opacity:1!important}
+.v15-polarity .pole-action.is-n{
+ background:linear-gradient(110deg,#f8a6b8,#e96888 54%,#d94e75)!important;
+ border-color:#ffe4c0!important;
+ box-shadow:0 5px 0 #a94d66,0 8px 15px #100c2b44!important;
+}
+.v15-polarity .pole-action.is-s{
+ background:linear-gradient(110deg,#a9ddf5,#5ba9e8 54%,#347acb)!important;
+ border-color:#e3f2ff!important;
+ box-shadow:0 5px 0 #315f96,0 8px 15px #100c2b44!important;
+}
+.v15-polarity .pole-action.is-n .flip-current,
+.v15-polarity .pole-action.is-s .flip-current{
+ border:2px solid #fff8ed;box-shadow:0 3px 0 #52394b,0 3px 8px #130d2e44;
+}
+.v15-polarity .pole-action-copy strong,
+.v15-polarity .pole-action.is-s .pole-action-copy strong{color:#fffaf0!important}
+.v15-polarity .v15-swap{color:#fff3d4!important;text-shadow:0 2px 3px #704b39}
+
 </style>
 </head>
 <body>
