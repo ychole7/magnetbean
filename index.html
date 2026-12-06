@@ -958,6 +958,30 @@ body{background:#211b50 url('/assets/magnet-lab-v20.svg') center center/cover fi
  .game-shell{width:min(58svh,48vw)!important}
 }
 
+
+/* V21.1 — align header branding and clear the gameplay silhouette */
+.game-header{position:relative;display:grid!important;grid-template-columns:1fr auto 1fr!important;align-items:center!important}
+.game-header #homeBtn{grid-column:1;justify-self:start}
+.game-header .game-logo{grid-column:2;justify-self:center;white-space:nowrap}
+.game-header #selectLevel{grid-column:3;justify-self:end}
+.game-header:before{
+ left:calc(50% + clamp(62px,17vw,76px))!important;
+ top:50%!important;transform:translateY(-50%)!important;
+ width:clamp(34px,9vw,43px)!important;height:clamp(42px,6svh,51px)!important;
+ opacity:.98;z-index:2
+}
+.game-logo{position:relative;z-index:1;transform:translateX(-5px)}
+.game-level-label{padding-left:7px!important;padding-right:7px!important}
+.game-shell{margin-top:1px!important}
+.hint-strip{margin-top:clamp(5px,.8svh,8px)!important;margin-bottom:clamp(6px,1svh,10px)!important}
+.v15-polarity{margin-top:0!important;margin-bottom:clamp(6px,.9svh,9px)!important}
+.v15-actions{margin-top:0!important;margin-bottom:clamp(6px,.9svh,9px)!important}
+.v15-items{margin-top:0!important}
+@media(max-width:360px) and (orientation:portrait){
+ .game-header:before{left:calc(50% + 57px)!important;width:32px!important;height:39px!important}
+ .game-logo{transform:translateX(-3px)}
+}
+
 </style>
 </head>
 <body>
