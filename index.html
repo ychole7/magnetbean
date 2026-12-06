@@ -982,6 +982,19 @@ body{background:#211b50 url('/assets/magnet-lab-v20.svg') center center/cover fi
  .game-logo{transform:translateX(-3px)}
 }
 
+
+/* V21.2 — mascot balance and final background polish; preserve shop board skins */
+.game-header:before{
+ left:calc(50% + clamp(63px,17.5vw,79px))!important;
+ width:clamp(39px,10.2vw,48px)!important;
+ height:clamp(47px,6.8svh,56px)!important;
+}
+.game-logo{transform:translateX(-7px)!important}
+@media(max-width:360px) and (orientation:portrait){
+ .game-header:before{left:calc(50% + 57px)!important;width:37px!important;height:44px!important}
+ .game-logo{transform:translateX(-5px)!important}
+}
+
 </style>
 </head>
 <body>
