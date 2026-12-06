@@ -995,6 +995,12 @@ body{background:#211b50 url('/assets/magnet-lab-v20.svg') center center/cover fi
  .game-logo{transform:translateX(-5px)!important}
 }
 
+
+.v22-reset-wrap{margin-top:18px;padding:14px;border:1px solid #eadcf8;border-radius:16px;background:#fbf7ff;text-align:left}
+.v22-reset-wrap>strong{display:block;color:#76579c;font-size:14px;font-weight:1000}
+.v22-reset-wrap p{margin:6px 0 11px;color:#9a8bac;font-size:12px;line-height:1.5;font-weight:700}
+.v22-reset{width:100%;min-height:43px;border:1px solid #e5b8c5;border-radius:12px;background:linear-gradient(#fff5f7,#ffe5eb);color:#a64e70;font-size:14px;font-weight:900}
+
 </style>
 </head>
 <body>
@@ -1143,7 +1149,7 @@ function settingsMarkup(){return `<h2>⚙️ 게임 설정</h2><p class="v11-cap
  <div class="v11-settings">
  <div class="v11-setting"><div><strong>🎵 효과음</strong><small>자석 이동 · 극성 전환 · 구슬 · 클리어</small></div><button type="button" role="switch" aria-label="효과음" aria-checked="${saved.preferences.sound}" class="v11-switch ${saved.preferences.sound?'is-on':''}" id="pref-sound"><span></span></button></div>
  <div class="v11-setting"><div><strong>📳 진동</strong><small>움직임 · 구멍 성공 · 클리어</small></div><button type="button" role="switch" aria-label="진동" aria-checked="${saved.preferences.haptic}" class="v11-switch ${saved.preferences.haptic?'is-on':''}" id="pref-haptic"><span></span></button></div>
- </div><p class="v11-note">설정은 이 기기에 자동 저장돼요. iPhone에서는 웹 브라우저 정책에 따라 진동이 지원되지 않을 수 있어요.</p><div class="tutorial-card">🧲 보드를 스와이프하면 거리만큼 최대 4칸 연속 이동해요. 방향 패드 중앙을 누르거나 캐릭터를 좌우로 밀면 N/S가 전환돼요.<br>❤️ 하트 제한 없이 자유롭게 플레이할 수 있어요.</div>`}
+ </div><p class="v11-note">설정은 이 기기에 자동 저장돼요. iPhone에서는 웹 브라우저 정책에 따라 진동이 지원되지 않을 수 있어요.</p><div class="tutorial-card">🧲 보드를 스와이프하면 거리만큼 최대 4칸 연속 이동해요. 방향 패드 중앙을 누르거나 캐릭터를 좌우로 밀면 N/S가 전환돼요.<br>❤️ 하트 제한 없이 자유롭게 플레이할 수 있어요.</div><div class="v22-reset-wrap"><strong>테스트 데이터 초기화</strong><p>스테이지, 별, 기록, 코인과 아이템을 처음 상태로 되돌려요. 구매한 스킨과 장착 상태는 유지돼요.</p><button type="button" class="v22-reset" id="resetProgress">진행 데이터 초기화</button></div>`}
 function initial(l){return {player:l.player,mag:l.mag,balls:l.balls.slice(),pols:l.pols.slice(),filled:[],moves:0}}
 function copy(s){return {player:s.player,mag:s.mag,balls:s.balls.slice(),pols:s.pols.slice(),filled:s.filled.slice(),moves:s.moves}}
 function position(element,pos){element.style.setProperty('--row',Math.floor(pos/6));element.style.setProperty('--col',pos%6)}
@@ -1541,7 +1547,16 @@ function showInfo(type){
     records:`<h2>📊 나의 기록</h2><div class="v8-inline"><span>🏆 누적 점수</span><strong>${fmt(saved.totalScore)}점</strong></div><div class="v8-inline"><span>⭐ 획득 별</span><strong>${fmt(starTotal())}개</strong></div><div class="v8-inline"><span>🧩 클리어 단계</span><strong>${completedCount()}/${LEVELS.length}</strong></div><div class="v8-inline"><span>🪙 보유 코인</span><strong>${fmt(saved.coins)}개</strong></div><p>최고 기록은 이 브라우저에 자동 저장돼요. 앱 데이터를 삭제하거나 다른 기기로 옮기면 기록이 공유되지 않아요.</p>`
   };
   overlay.innerHTML=`<div class="modal-back" id="infoBack"><div class="modal v8-info"><button class="close" id="infoClose" aria-label="닫기">✕</button>${contents[type]}<div class="modal-actions"><button class="primary" id="infoHome">홈으로</button></div></div></div>`;
-  if(type==='settings'){for(const key of ['sound','haptic'])document.getElementById('pref-'+key).onclick=()=>changePreference(key,!saved.preferences[key])}
+  if(type==='settings'){
+    for(const key of ['sound','haptic'])document.getElementById('pref-'+key).onclick=()=>changePreference(key,!saved.preferences[key]);
+    document.getElementById('resetProgress').onclick=()=>{
+      if(!confirm('스테이지 진행도, 별, 점수, 코인, 아이템과 일일 미션을 모두 초기화할까요? 구매한 스킨과 장착 상태는 유지됩니다.'))return;
+      saved.unlocked=1;saved.stars={};saved.coins=0;saved.bestScores={};saved.bestTurns={};saved.totalScore=0;
+      saved.inventory={hint:0,remote:0,booster:0};saved.assistedClears={};
+      saved.daily={date:koreaDay(),cleared:[],noHint:false,threeStar:false,claimed:[]};
+      save();undoUsed=0;assistedRun=false;hintUsedRun=false;updateHud();showLevels(0);
+    };
+  }
   document.getElementById('infoClose').onclick=showHome;
   document.getElementById('infoHome').onclick=showHome;
   document.getElementById('infoBack').onclick=e=>{if(e.target.id==='infoBack')showHome()};
