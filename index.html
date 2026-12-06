@@ -1243,16 +1243,17 @@ function swipeMove(action,distance){
  step();
 }
 function undo(){if(!history.length||busy||lock||itemMode||undoUsed>=3)return;sfx('click');state=history.pop();undoUsed++;render();renderItemButtons()}
-function reset(){if(busy)return;sfx('click');board.classList.remove('stage-clear-burst');document.querySelector('.game-shell')?.classList.remove('stage-clear-shell');state=initial(LEVELS[levelIndex]);history=[];lock=false;hintUsedRun=false;itemMode=null;itemSelection=null;renderItemMode();overlay.replaceChildren();render();renderItemButtons()}
+function reset(){if(busy)return;sfx('click');board.classList.remove('stage-clear-burst');document.querySelector('.game-shell')?.classList.remove('stage-clear-shell');state=initial(LEVELS[levelIndex]);history=[];undoUsed=0;lock=false;assistedRun=false;hintUsedRun=false;itemMode=null;itemSelection=null;renderItemMode();overlay.replaceChildren();render();renderItemButtons()}
 function starCount(){const ideal=LEVELS[levelIndex].optimal;return state.moves<=ideal+1?3:state.moves<=ideal+4?2:1}
 function showWin(){
   sfx('win');haptic([25,45,30]);
   const stars=starCount();
+  const previousBestTurns=saved.bestTurns[levelIndex]||0;
   const missionUpdates=recordDailyClear(stars);
   const reward=assistedRun?(saved.assistedClears[levelIndex]=true,saved.unlocked=Math.max(saved.unlocked,Math.min(levelIndex+2,LEVELS.length)),save(),{gainedCoins:0,gainedScore:0,prev:saved.stars[levelIndex]||0,newStars:saved.stars[levelIndex]||0}):awardClear(stars);
   const isLast=levelIndex===LEVELS.length-1;
   const improved=!assistedRun&&stars>reward.prev;
-  const newTurnRecord=!assistedRun&&state.moves===(saved.bestTurns[levelIndex]||state.moves);
+  const newTurnRecord=!assistedRun&&(!previousBestTurns||state.moves<previousBestTurns);
   const congratulation=improved?'새로운 별 기록!':newTurnRecord?'최고 턴 기록!':'퍼즐 해결!';
   const subtitle=stars===3?'완벽한 자기력 컨트롤!':stars===2?'멋진 전략으로 성공했어요!':'첫 클리어를 축하해요!';
   const shownStars=Array.from({length:3},(_,i)=>`<span class="v12-star ${i<stars?'earned':''}" style="--n:${i}" aria-hidden="true">★</span>`).join('');
