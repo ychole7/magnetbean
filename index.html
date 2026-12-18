@@ -1001,6 +1001,8 @@ body{background:#211b50 url('/assets/magnet-lab-v20.svg') center center/cover fi
 .v22-reset-wrap p{margin:6px 0 11px;color:#9a8bac;font-size:12px;line-height:1.5;font-weight:700}
 .v22-reset{width:100%;min-height:43px;border:1px solid #e5b8c5;border-radius:12px;background:linear-gradient(#fff5f7,#ffe5eb);color:#a64e70;font-size:14px;font-weight:900}
 
+/* V9.0 — lives and turn-limit system */
+.life-bar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0 2px;padding:8px 12px;border:1px solid #eadcf8;border-radius:15px;background:#fffaff;box-shadow:0 3px 0 #e6dcf5;color:#6b55ad;font-size:12px;font-weight:900}.life-hearts{display:flex;align-items:center;gap:5px;font-size:20px}.life-heart{color:#ef6683;line-height:1}.life-heart.empty{color:#d8d0df;filter:grayscale(1);opacity:.8}.life-clock{font-size:11px;color:#8f80b5;white-space:nowrap}.stagehub-life{display:flex;align-items:center;gap:5px;margin-left:auto;margin-right:8px;padding:6px 9px;border-radius:20px;background:#fff0f4;color:#d94e77;font-size:12px;font-weight:1000;white-space:nowrap}.vlife-modal{max-height:min(82vh,650px);overflow:auto}.vlife-hearts{display:flex;justify-content:center;gap:8px;margin:14px 0;font-size:30px}.vlife-hearts .empty{opacity:.2;filter:grayscale(1)}.vlife-limit{display:inline-block;padding:6px 12px;border-radius:99px;background:#fff0f4;color:#d94e77;font-size:12px;font-weight:1000}@media(max-width:360px){.life-bar{padding:7px 9px}.life-hearts{font-size:18px}.life-clock{font-size:10px}}
 </style>
 </head>
 <body>
@@ -1010,6 +1012,7 @@ body{background:#211b50 url('/assets/magnet-lab-v20.svg') center center/cover fi
     <div class="game-logo">자석콩<span class="logo-spark">★</span></div>
     <button class="game-round" id="selectLevel" aria-label="스테이지 선택">☷</button>
   </header>
+  <div class="life-bar" id="lifeBar" aria-label="남은 하트"><div class="life-hearts" id="lifeHearts">❤️❤️❤️❤️❤️</div><span class="life-clock" id="lifeClock">하트 가득!</span></div>
   <section class="game-status" aria-label="현재 스테이지 정보">
     <div class="game-level-stat"><small>스테이지</small><strong id="stageNum">1</strong></div>
     <div class="game-turn-stat"><small>이동 횟수</small><strong><span id="moves">0</span><em id="turnTarget"> / 1</em></strong></div>
@@ -1044,7 +1047,7 @@ const DIRS=[[-1,0],[0,1],[1,0],[0,-1]];
 const board=document.getElementById('board'),overlay=document.getElementById('overlay');
 let levelIndex=0, state,history=[],undoUsed=0,busy=false,lock=false,assistedRun=false,hintUsedRun=false,itemMode=null,itemSelection=null;
 const SAVE_KEY='magnetkong-save';
-let saved={unlocked:1,stars:{},coins:0,bestScores:{},bestTurns:{},totalScore:0,saveVersion:8,shopOwned:{skin:["basic"],theme:["basic"]},equippedSkin:"basic",equippedTheme:"basic",inventory:{hint:0,remote:0,booster:0},assistedClears:{},daily:{},preferences:{sound:true,haptic:true}};
+let saved={unlocked:1,stars:{},coins:0,bestScores:{},bestTurns:{},totalScore:0,lives:5,lifeUpdatedAt:0,saveVersion:9,shopOwned:{skin:["basic"],theme:["basic"]},equippedSkin:"basic",equippedTheme:"basic",inventory:{hint:0,remote:0,booster:0},assistedClears:{},daily:{},preferences:{sound:true,haptic:true}};
 try{
   const raw=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}');
   if(raw&&typeof raw==='object'){
@@ -1059,6 +1062,9 @@ try{
       const i=Number(k);if(Number.isInteger(i)&&i>=0&&i<LEVELS.length&&Number(v)>0)saved.bestTurns[i]=Math.floor(Number(v));
     }
     saved.coins=Math.max(0,Math.floor(Number(raw.coins)||0));
+    saved.lives=Number.isInteger(raw.lives)?Math.max(0,Math.min(5,raw.lives)):5;
+    saved.lifeUpdatedAt=Number.isFinite(raw.lifeUpdatedAt)?Math.max(0,raw.lifeUpdatedAt):0;
+    if(saved.lives<5&&!saved.lifeUpdatedAt)saved.lifeUpdatedAt=Date.now();
     if(raw.preferences&&typeof raw.preferences==='object'){saved.preferences.sound=raw.preferences.sound!==false;saved.preferences.haptic=raw.preferences.haptic!==false;}
     if(raw.daily&&typeof raw.daily==='object'&&/^\d{4}-\d{2}-\d{2}$/.test(raw.daily.date||'')){
       saved.daily={date:raw.daily.date,cleared:Array.isArray(raw.daily.cleared)?raw.daily.cleared.filter(x=>Number.isInteger(x)&&x>=0&&x<LEVELS.length).slice(0,40):[],noHint:!!raw.daily.noHint,threeStar:!!raw.daily.threeStar,claimed:Array.isArray(raw.daily.claimed)?raw.daily.claimed.filter(x=>['clear','noHint','threeStar','bonus'].includes(x)):[]};
@@ -1078,6 +1084,14 @@ try{
   }
 }catch(e){console.warn('저장 데이터를 읽지 못했습니다.',e)}
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(saved))}catch(e){console.warn('저장 실패',e)}}
+const MAX_LIVES=5,LIFE_REGEN_MS=600000;
+function turnLimitFor(i){return LEVELS[i].optimal+(i<20?8:i<40?6:4)}
+function refreshLives(){const now=Date.now();if(saved.lives<5){if(!saved.lifeUpdatedAt)saved.lifeUpdatedAt=now;const n=Math.floor((now-saved.lifeUpdatedAt)/LIFE_REGEN_MS);if(n>0){saved.lives=Math.min(5,saved.lives+n);saved.lifeUpdatedAt=saved.lives===5?0:saved.lifeUpdatedAt+n*LIFE_REGEN_MS;save()}}else saved.lifeUpdatedAt=0;return saved.lives}
+function lifeClockText(){refreshLives();if(saved.lives===5)return '하트 가득!';const ms=Math.max(0,LIFE_REGEN_MS-(Date.now()-saved.lifeUpdatedAt));return `다음 하트 ${Math.floor(ms/60000)}:${String(Math.floor(ms%60000/1000)).padStart(2,'0')}`}
+function renderLives(){refreshLives();const h=document.getElementById('lifeHearts');if(h)h.innerHTML=Array.from({length:5},(_,i)=>`<span class="life-heart ${i<saved.lives?'':'empty'}">♥</span>`).join('');const c=document.getElementById('lifeClock');if(c)c.textContent=lifeClockText();const n=document.getElementById('stageHubLives');if(n)n.textContent='♥ '+saved.lives+'/5'}
+function spendLife(){refreshLives();if(!saved.lives)return false;if(saved.lives===5)saved.lifeUpdatedAt=Date.now();saved.lives--;save();renderLives();return true}
+function showNoLives(){renderLives();overlay.innerHTML=`<div class="modal-back"><section class="modal vlife-modal" role="dialog" aria-modal="true"><div class="vlife-hearts">${'♥'.repeat(saved.lives)}<span class="empty">${'♥'.repeat(5-saved.lives)}</span></div><h2>하트가 부족해요!</h2><p>하트는 10분마다 1개씩 회복돼요.<br>조금만 기다렸다 다시 도전해 주세요.</p><span class="vlife-limit">${lifeClockText()}</span><div class="modal-actions"><button class="primary" id="lifeWaitOk">확인</button></div></section></div>`;document.getElementById('lifeWaitOk').onclick=()=>showLevels(stageHubWorld)}
+function showTurnFail(){spendLife();const limit=turnLimitFor(levelIndex),empty=saved.lives===0;overlay.innerHTML=`<div class="modal-back"><section class="modal vlife-modal" role="dialog" aria-modal="true"><div class="vlife-hearts">${'♥'.repeat(saved.lives)}<span class="empty">${'♥'.repeat(5-saved.lives)}</span></div><h2>턴 제한 초과!</h2><p>제한 ${limit}턴을 넘겨 이번 도전은 실패했어요.<br>하트 1개를 잃었어요.${empty?'<br>하트가 모두 소진됐어요.':'<br>다시 도전할 수 있어요!'}</p><span class="vlife-limit">${empty?lifeClockText():'남은 하트 '+saved.lives+'개'}</span><div class="modal-actions">${empty?'<button class="primary" id="lifeBack">스테이지 목록</button>':'<button class="secondary" id="lifeLevels">목록</button><button class="primary" id="lifeRetry">다시 도전</button>'}</div></section></div>`;if(empty)document.getElementById('lifeBack').onclick=()=>showLevels(stageHubWorld);else{document.getElementById('lifeLevels').onclick=()=>showLevels(stageHubWorld);document.getElementById('lifeRetry').onclick=()=>loadLevel(levelIndex)}}
 function applyCosmetics(){document.body.dataset.skin=saved.equippedSkin;document.body.dataset.boardTheme=saved.equippedTheme}
 applyCosmetics();
 function scoreForStars(n){return n>0?1000+500*(n-1)+200:0}
@@ -1149,13 +1163,13 @@ function settingsMarkup(){return `<h2>⚙️ 게임 설정</h2><p class="v11-cap
  <div class="v11-settings">
  <div class="v11-setting"><div><strong>🎵 효과음</strong><small>자석 이동 · 극성 전환 · 구슬 · 클리어</small></div><button type="button" role="switch" aria-label="효과음" aria-checked="${saved.preferences.sound}" class="v11-switch ${saved.preferences.sound?'is-on':''}" id="pref-sound"><span></span></button></div>
  <div class="v11-setting"><div><strong>📳 진동</strong><small>움직임 · 구멍 성공 · 클리어</small></div><button type="button" role="switch" aria-label="진동" aria-checked="${saved.preferences.haptic}" class="v11-switch ${saved.preferences.haptic?'is-on':''}" id="pref-haptic"><span></span></button></div>
- </div><p class="v11-note">설정은 이 기기에 자동 저장돼요. iPhone에서는 웹 브라우저 정책에 따라 진동이 지원되지 않을 수 있어요.</p><div class="tutorial-card">🧲 보드를 스와이프하면 거리만큼 최대 4칸 연속 이동해요. 방향 패드 중앙을 누르거나 캐릭터를 좌우로 밀면 N/S가 전환돼요.<br>❤️ 하트 제한 없이 자유롭게 플레이할 수 있어요.</div><div class="v22-reset-wrap"><strong>테스트 데이터 초기화</strong><p>스테이지, 별, 기록, 코인과 아이템을 처음 상태로 되돌려요. 구매한 스킨과 장착 상태는 유지돼요.</p><button type="button" class="v22-reset" id="resetProgress">진행 데이터 초기화</button></div>`}
+ </div><p class="v11-note">설정은 이 기기에 자동 저장돼요. iPhone에서는 웹 브라우저 정책에 따라 진동이 지원되지 않을 수 있어요.</p><div class="tutorial-card">🧲 보드를 스와이프하면 거리만큼 최대 4칸 연속 이동해요. 방향 패드 중앙을 누르거나 캐릭터를 좌우로 밀면 N/S가 전환돼요.<br>❤️ 하트는 5개이며, 턴 제한을 넘기면 1개를 잃어요. 10분마다 1개씩 회복돼요.</div><div class="v22-reset-wrap"><strong>테스트 데이터 초기화</strong><p>스테이지, 별, 기록, 코인과 아이템을 처음 상태로 되돌려요. 구매한 스킨과 장착 상태는 유지돼요.</p><button type="button" class="v22-reset" id="resetProgress">진행 데이터 초기화</button></div>`}
 function initial(l){return {player:l.player,mag:l.mag,balls:l.balls.slice(),pols:l.pols.slice(),filled:[],moves:0}}
 function copy(s){return {player:s.player,mag:s.mag,balls:s.balls.slice(),pols:s.pols.slice(),filled:s.filled.slice(),moves:s.moves}}
 function position(element,pos){element.style.setProperty('--row',Math.floor(pos/6));element.style.setProperty('--col',pos%6)}
 let pieces=[];
 function createPiece(kind,index,pol){let el=document.createElement('div');el.className='piece '+(kind==='player'?'player':'ball');if(kind==='player')el.innerHTML=MASCOT_SVG+'<span class="pole-letter pole-left" aria-hidden="true">S</span><span class="pole-letter pole-right" aria-hidden="true">N</span>';else el.innerHTML=`<div class="orb ${pol?'s':'n'}">${pol?'S':'N'}</div>`;el.dataset.index=index;if(kind==='player')el.setAttribute('aria-label','자석이 캐릭터 · 현재 N극');document.getElementById('pieces').append(el);pieces.push(el);return el}
-function loadLevel(idx){if(idx<0||idx>=LEVELS.length||idx>=saved.unlocked)return;undoUsed=0;board.classList.remove('stage-clear-burst');document.querySelector('.game-shell')?.classList.remove('stage-clear-shell');levelIndex=idx;updateHud();state=initial(LEVELS[idx]);history=[];busy=false;lock=false;assistedRun=false;hintUsedRun=false;itemMode=null;itemSelection=null;renderItemMode();overlay.replaceChildren();document.getElementById('world').textContent=`WORLD ${String(Math.floor(idx/20)+1).padStart(2,'0')} · ${idx<20?'자력 실험실':'자기장 연구소'}`;document.getElementById('stageNum').textContent=idx+1;document.getElementById('turnTarget').textContent=' / '+LEVELS[idx].optimal;document.getElementById('levelTitle').textContent=TITLES[idx];document.getElementById('description').textContent='게임판을 밀어 이동하고, 자석이의 극성은 아래 버튼으로 바꿔보세요.';board.replaceChildren();for(let i=0;i<36;i++){let el=document.createElement('div');el.className='cell';if(LEVELS[idx].walls.includes(i))el.classList.add('wall');if(LEVELS[idx].goals.includes(i))el.classList.add('goal');el.dataset.pos=i;board.append(el)}let layer=document.createElement('div');layer.className='pieces';layer.id='pieces';board.append(layer);pieces=[];createPiece('player',-1);LEVELS[idx].balls.forEach((_,i)=>createPiece('ball',i,state.pols[i]));render(false)}
+function loadLevel(idx){refreshLives();if(idx<0||idx>=LEVELS.length||idx>=saved.unlocked)return;if(saved.lives<=0){showNoLives();return}undoUsed=0;board.classList.remove('stage-clear-burst');document.querySelector('.game-shell')?.classList.remove('stage-clear-shell');levelIndex=idx;updateHud();state=initial(LEVELS[idx]);history=[];busy=false;lock=false;assistedRun=false;hintUsedRun=false;itemMode=null;itemSelection=null;renderItemMode();overlay.replaceChildren();document.getElementById('world').textContent=`WORLD ${String(Math.floor(idx/20)+1).padStart(2,'0')} · ${idx<20?'자력 실험실':'자기장 연구소'}`;document.getElementById('stageNum').textContent=idx+1;document.getElementById('turnTarget').textContent=' / '+turnLimitFor(idx);document.getElementById('levelTitle').textContent=TITLES[idx];document.getElementById('description').textContent='게임판을 밀어 이동하고, 자석이의 극성은 아래 버튼으로 바꿔보세요.';board.replaceChildren();for(let i=0;i<36;i++){let el=document.createElement('div');el.className='cell';if(LEVELS[idx].walls.includes(i))el.classList.add('wall');if(LEVELS[idx].goals.includes(i))el.classList.add('goal');el.dataset.pos=i;board.append(el)}let layer=document.createElement('div');layer.className='pieces';layer.id='pieces';board.append(layer);pieces=[];createPiece('player',-1);LEVELS[idx].balls.forEach((_,i)=>createPiece('ball',i,state.pols[i]));render(false);renderLives()}
 function render(animated=true,activated=[]){
  document.getElementById('moves').textContent=state.moves;
  const pole=state.mag===0?'N':'S',nextPole=state.mag===0?'S':'N',isS=state.mag===1;
@@ -1202,22 +1216,23 @@ function movementPolish(action,output,before){
     board.append(el);setTimeout(()=>el.remove(),240);
   }
 }
-function act(action){if(busy||lock||itemMode){if(itemMode)toast('아이템 선택을 완료하거나 취소해 주세요');return}let output=nextState(state,action,LEVELS[levelIndex]);if(!output){toast('이쪽으로는 이동할 수 없어요');return}history.push(copy(state));const before=history[history.length-1];state=output.state;document.getElementById('description').textContent=DESCRIPTIONS[levelIndex];busy=true;render(true,output.active);movementPolish(action,output,before);pulseAt(state.player);
+function act(action){if(saved.lives<=0){showNoLives();return}if(busy||lock||itemMode){if(itemMode)toast('아이템 선택을 완료하거나 취소해 주세요');return}let output=nextState(state,action,LEVELS[levelIndex]);if(!output){toast('이쪽으로는 이동할 수 없어요');return}history.push(copy(state));const before=history[history.length-1];state=output.state;document.getElementById('description').textContent=DESCRIPTIONS[levelIndex];busy=true;render(true,output.active);movementPolish(action,output,before);pulseAt(state.player);
 const newly=state.filled.filter(i=>!before.filled.includes(i));
 if(output.active.length>=2)effectAt('multi-pop',null,`${output.active.length}개 동시 반응!`);
 if(newly.length){setTimeout(()=>{for(const i of newly)effectAt('burst',state.balls[i],'✓')},120)}
 sfx(newly.length?'goal':action===4?'flip':output.active.length?'pull':'step');haptic(newly.length?[14,35,18]:8);
-setTimeout(()=>{busy=false;render(true);if(state.filled.length===LEVELS[levelIndex].balls.length){lock=true;board.classList.remove('stage-clear-burst');void board.offsetWidth;board.classList.add('stage-clear-burst');document.querySelector('.game-shell')?.classList.add('stage-clear-shell');setTimeout(showWin,560)}},action===4?420:165)}
+setTimeout(()=>{busy=false;render(true);if(state.moves>turnLimitFor(levelIndex)){lock=true;setTimeout(showTurnFail,180);return}if(state.filled.length===LEVELS[levelIndex].balls.length){lock=true;board.classList.remove('stage-clear-burst');void board.offsetWidth;board.classList.add('stage-clear-burst');document.querySelector('.game-shell')?.classList.add('stage-clear-shell');setTimeout(showWin,560)}},action===4?420:165)}
 function swipeMove(action,distance){
  if(busy||lock||itemMode){if(itemMode)toast('아이템 선택을 완료하거나 취소해 주세요');return}
  const cellStep=(board.clientWidth-30)/6+4;
  const steps=Math.max(1,Math.min(4,Math.round(distance/(cellStep*.8))));
  let moved=0,historyAdded=false,finished=false;
- const finish=(solved)=>{
+ const finish=(solved,overLimit=false)=>{
   if(finished)return;finished=true;busy=false;
-  if(solved)lock=true;
+  if(solved||overLimit)lock=true;
   document.getElementById('pieces')?.classList.remove('swipe-active');
   render(true);
+  if(overLimit){setTimeout(showTurnFail,180);return}
   if(solved){
    board.classList.remove('stage-clear-burst');void board.offsetWidth;board.classList.add('stage-clear-burst');
    document.querySelector('.game-shell')?.classList.add('stage-clear-shell');
@@ -1233,6 +1248,7 @@ function swipeMove(action,distance){
   if(!historyAdded){history.push(before);historyAdded=true}
   state=output.state;
   document.getElementById('description').textContent=DESCRIPTIONS[levelIndex];
+  if(state.moves>turnLimitFor(levelIndex)){render(true,output.active);finish(false,true);return}
   render(true,output.active);movementPolish(action,output,before);pulseAt(state.player);
   const newly=state.filled.filter(i=>!before.filled.includes(i));
   if(output.active.length>=2)effectAt('multi-pop',null,output.active.length+'개 동시 반응!');
@@ -1332,13 +1348,14 @@ function showDailyRewards(){
   return `<article class="v10-mission"><span class="v10-mission-icon">${m.icon}</span><div class="v10-mission-info"><strong>${m.title}</strong><small>${m.detail} · ${progress}/${m.target}</small><div class="v10-track"><i style="width:${progress/m.target*100}%"></i></div></div><button class="v10-action ${claimed?'claimed':''}" data-claim="${m.id}" ${!done||claimed?'disabled':''}>${claimed?'✓ 수령':done?'🪙 +'+m.reward:'+'+m.reward+' 코인'}</button></article>`;
  }).join('');
  const bonusReady=DAILY_MISSIONS.every(m=>d.claimed.includes(m.id)),bonusClaimed=d.claimed.includes('bonus');
- overlay.innerHTML=`<section class="v10-rewards" role="dialog" aria-modal="true" aria-label="오늘의 미션"><div class="v10-wrap"><header class="v10-top"><button class="v10-back" id="dailyBack" aria-label="스테이지 선택으로">‹</button><h1 class="v10-title">🎁 오늘의 보상</h1><span class="v10-wallet">🪙 ${fmt(saved.coins)}</span></header><div class="v10-hero"><strong>오늘도 자석콩! ✨</strong><p>퍼즐을 즐기고 코인을 모아 보세요.<br>하트 제한 없이 자유롭게 도전할 수 있어요.</p><div class="v10-date">${d.date} · 매일 자정(KST) 초기화</div></div>${rows}<div class="v10-bonus"><strong>🎉 미션 3개 모두 달성 보너스</strong><p>세 가지 보상을 모두 받은 뒤 추가 50코인!</p><button class="v10-action ${bonusClaimed?'claimed':''}" data-claim="bonus" ${!bonusReady||bonusClaimed?'disabled':''}>${bonusClaimed?'✓ 수령 완료':'🪙 +50 받기'}</button></div><p class="v10-foot">완료했던 스테이지도 오늘 다시 플레이하면 미션에 반영돼요.<br>하루 한 번만 보상을 받을 수 있으며 기기의 저장 데이터에 기록돼요.</p></div></section>`;
+ overlay.innerHTML=`<section class="v10-rewards" role="dialog" aria-modal="true" aria-label="오늘의 미션"><div class="v10-wrap"><header class="v10-top"><button class="v10-back" id="dailyBack" aria-label="스테이지 선택으로">‹</button><h1 class="v10-title">🎁 오늘의 보상</h1><span class="v10-wallet">🪙 ${fmt(saved.coins)}</span></header><div class="v10-hero"><strong>오늘도 자석콩! ✨</strong><p>퍼즐을 즐기고 코인을 모아 보세요.<br>턴 제한을 넘기면 하트 1개를 잃어요. 하트는 10분마다 1개씩 회복돼요.</p><div class="v10-date">${d.date} · 매일 자정(KST) 초기화</div></div>${rows}<div class="v10-bonus"><strong>🎉 미션 3개 모두 달성 보너스</strong><p>세 가지 보상을 모두 받은 뒤 추가 50코인!</p><button class="v10-action ${bonusClaimed?'claimed':''}" data-claim="bonus" ${!bonusReady||bonusClaimed?'disabled':''}>${bonusClaimed?'✓ 수령 완료':'🪙 +50 받기'}</button></div><p class="v10-foot">완료했던 스테이지도 오늘 다시 플레이하면 미션에 반영돼요.<br>하루 한 번만 보상을 받을 수 있으며 기기의 저장 데이터에 기록돼요.</p></div></section>`;
  document.getElementById('dailyBack').onclick=()=>showLevels(stageHubWorld);
  for(const button of overlay.querySelectorAll('[data-claim]'))button.onclick=()=>claimDaily(button.dataset.claim);
 }
 let stageHubWorld=0;
 function showLevels(world=stageHubWorld){
   if(busy)return;
+  refreshLives();
   stageHubWorld=Math.max(0,Math.min(1,world));
   const startIndex=stageHubWorld*20;
   const available=Math.max(0,Math.min(20,LEVELS.length-startIndex));
@@ -1554,7 +1571,7 @@ function showInfo(type){
     for(const key of ['sound','haptic'])document.getElementById('pref-'+key).onclick=()=>changePreference(key,!saved.preferences[key]);
     document.getElementById('resetProgress').onclick=()=>{
       if(!confirm('스테이지 진행도, 별, 점수, 코인, 아이템과 일일 미션을 모두 초기화할까요? 구매한 스킨과 장착 상태는 유지됩니다.'))return;
-      saved.unlocked=1;saved.stars={};saved.coins=0;saved.bestScores={};saved.bestTurns={};saved.totalScore=0;
+      saved.unlocked=1;saved.stars={};saved.coins=0;saved.bestScores={};saved.bestTurns={};saved.totalScore=0;saved.lives=5;saved.lifeUpdatedAt=0;
       saved.inventory={hint:0,remote:0,booster:0};saved.assistedClears={};
       saved.daily={date:koreaDay(),cleared:[],noHint:false,threeStar:false,claimed:[]};
       save();undoUsed=0;assistedRun=false;hintUsedRun=false;updateHud();showLevels(0);
@@ -1566,5 +1583,7 @@ function showInfo(type){
 }
 document.getElementById('homeBtn').onclick=showHome;
 showHome();
+renderLives();
+setInterval(renderLives,1000);
 </script>
 </body></html>
